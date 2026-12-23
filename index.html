@@ -3,26 +3,25 @@
 <head>
 <meta charset="utf-8">
 <title>Matbah Kasımpaşa</title>
-<meta name="claude:search" content="Kasımpaşa Mevlevihanesi için tasarlanan mutfak ve sofra kültürü merkezinin sitesi. Girişte sıva bir duvardaki pirinç halkalı deliklerden iç mekâna bakılır, planla gezilir, dönen dolap çevrilir, menü okunur, örnek masa ayırtılır. Krem, kızıl ve siyah renkli öğrenci bitirme projesi.">
+<meta name="claude:search" content="Kasımpaşa Mevlevihanesi için tasarlanan mutfak ve sofra kültürü merkezinin sitesi. Kızıl açılışta dev matbah yazısının önünde yapının cephesi durur. Planla gezilir, bir tarifin yolu izlenir, dönen dolap çevrilir, menü okunur, örnek masa ayırtılır. Kızıl, pembe, siyah ve beyaz renkli öğrenci bitirme projesi.">
 <meta name="description" content="Kasımpaşa Mevlevihanesi'nde mutfak ve sofra kültürü merkezi. İç mimarlık bitirme projesi.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#d9c8ad">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d9c8ad'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%237c2d25' stroke='%23b8894a' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8102e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
 <p class="kurgu">Öğrenci bitirme projesi. Merkez kurgudur.<span id="taslak"> Görseller ön sürüm.</span></p>
-<header><nav aria-label="Bölümler"><a class="ad" href="#bas">matbah</a><a href="#gezi">Gez</a><a href="#dokun">Dokun</a><a href="#sofra">Sofra</a><a href="#masa">Masa ayırt</a><a href="#yapi">Yapı</a></nav></header>
+<header><nav aria-label="Bölümler"><a class="ad" href="#bas">matbah</a><a href="#gezi">Gez</a><a href="#yol">Tarif</a><a href="#sofra">Sofra</a><a href="#yapi">Yapı</a><a class="cta" href="#masa">Masa ayırt</a></nav></header>
 
 <main>
-<section class="duvar" id="bas">
-  <div id="delikler"></div>
-  <div class="unvan"><h1>matbah</h1><p>Kasımpaşa Mevlevihanesi'nde<br>mutfak ve sofra kültürü</p></div>
+<section class="acilis" id="bas">
+  <h1 id="ad">matbah</h1>
+  <img src="gorseller/cephe.webp" width="2200" height="534" alt="Mevlevihanenin ön cephesi: iki katlı ahşap yapı, kiremit çatı, taş bodrum">
 </section>
-
 <section class="soz">
-  <p>Mevlevihanede mutfağa <em>matbah</em> denirdi. Yeni gelen önce buraya alınır, pişmeyi yemekle birlikte öğrenirdi.</p>
-  <p class="alt">Bugün aynı kapıdan bir tarifle girilir.</p>
+  <p>Kasımpaşa Mevlevihanesi'nde mutfak ve sofra kültürü merkezi.</p>
+  <p>Mevlevihanede mutfağa matbah denirdi. Yeni gelen önce buraya alınır, pişmeyi yemekle birlikte öğrenirdi. Bugün aynı kapıdan bir tarifle girilir.</p>
 </section>
 
 <section class="gezi" id="gezi" aria-label="Merkezi gez">
@@ -38,7 +37,7 @@
 </section>
 
 <section class="yol" id="yol">
-  <h2>Bir tarifin yolu</h2>
+  <h2>Bir tarifle gel,<br>bir kayıt bırak</h2>
   <ol id="adimlar"></ol>
 </section>
 
@@ -76,8 +75,8 @@
 </section>
 
 <section class="yapi" id="yapi">
-  <div class="ust"><h2>Aynı yerde, dört yüz yıldır</h2><ol id="zaman"></ol></div>
-  <img src="gorseller/cephe.webp" width="2200" height="534" loading="lazy" alt="Ön cephe çizimi: iki katlı ahşap yapı, kiremit çatı, taş bodrum">
+  <h2>Aynı yerde,<br>dört yüz yıldır</h2>
+  <ol id="zaman" tabindex="0" aria-label="Yapının tarihi, yana kaydırılabilir"></ol>
 </section>
 
 <section class="proje" id="proje">
@@ -95,7 +94,6 @@
   <p>Yeniden işlevlendirme önerisi, 5080 m². Eklenen her parça sökülebilir.<br><br>Bu site bir öğrenci projesinin sunumudur. Merkez, restoran ve rezervasyon kurgudur; Kasımpaşa Mevlevihanesi'nin resmî sitesi değildir.</p>
 </footer>
 
-<dialog id="bakis" aria-labelledby="b-ad"><img id="b-img" alt=""><div><h2 id="b-ad"></h2><p id="b-yazi"></p><a class="dugme" id="b-git">İçeri gir</a><button class="dugme" id="b-kapat">Kapat</button></div></dialog>
 <script src="icerik.js"></script>
 <script src="uygulama.js"></script>
 </body>

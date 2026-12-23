@@ -5,35 +5,19 @@ const oku = (k, y) => { try { return JSON.parse(localStorage.getItem("matbah-" +
 const yaz = (k, v) => { try { localStorage.setItem("matbah-" + k, JSON.stringify(v)) } catch {} };
 const tus = f => e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(e) } };
 
-/* giriş duvarı: [x%, y%, genişlik] geniş ekran ve telefon için ayrı */
-const YER = [
-  [[56, 6, "min(31vw,62vh)"], [33, 4, "60vw"]], [[36, 13, "min(14vw,28vh)"], [5, 6.5, "25vw"]],
-  [[89, 47, "min(9vw,19vh)"], [71, 40.5, "23vw"]], [[8, 9, "min(19vw,36vh)"], [5, 39, "38vw"]],
-  [[77, 68, "min(11vw,20vh)"], [57, 54.5, "28vw"]], [[88, 10, "min(9vw,18vh)"], [9, 24.5, "15vw"]]
-];
-const dar = matchMedia("(max-width:640px)");
-const yerles = () => document.querySelectorAll(".delik").forEach((d, i) => { const [x, y, w] = YER[i][+dar.matches]; d.style.cssText = `--x:${x}%;--y:${y}%;--w:${w}` });
-$("delikler").innerHTML = C.delikler.map(([g, a], i) => `<button class="delik" data-n="${i}"><i><img src="gorseller/${g}" alt=""></i><b>${a}</b></button>`).join("");
-yerles(); dar.addEventListener("change", yerles);
-$("bas").addEventListener("pointermove", e => { const s = $("delikler").style; s.setProperty("--mx", (e.clientX / innerWidth * 2 - 1).toFixed(2)); s.setProperty("--my", (e.clientY / innerHeight * 2 - 1).toFixed(2)) });
-$("delikler").addEventListener("click", e => {
-  const b = e.target.closest(".delik"); if (!b) return;
-  const [, a, t, git, g] = C.delikler[b.dataset.n], r = b.getBoundingClientRect(), s = $("bakis").style;
-  s.setProperty("--cx", r.left + r.width / 2 + "px"); s.setProperty("--cy", r.top + r.width / 2 + "px"); s.setProperty("--r", r.width / 2 + "px");
-  $("b-img").src = "gorseller/" + g; $("b-img").alt = a; $("b-ad").textContent = a; $("b-yazi").textContent = t; $("b-git").href = "#" + git;
-  $("bakis").showModal();
-});
-$("b-kapat").addEventListener("click", () => $("bakis").close());
-$("b-git").addEventListener("click", () => $("bakis").close());
+/* açılış: kaydırınca yazı binanın arkasına iner */
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) addEventListener("scroll", () => { if (scrollY < innerHeight) $("ad").style.setProperty("--in", scrollY * .32 + "px") }, { passive: true });
 
 /* düz bölümler */
 $("taslak").hidden = !C.taslak;
-$("adimlar").innerHTML = C.adimlar.map(([a, t, y, g]) => `<li><div class="kemer"><img src="gorseller/${g}" loading="lazy" alt=""></div><h3>${a}</h3><p>${t}</p><small>${y}</small></li>`).join("");
+$("adimlar").innerHTML = C.adimlar.map(([a, t, y, g], i) => `<li class="${i ? "" : "on"}"><button aria-expanded="${!i}"><img src="gorseller/${g}" loading="lazy" alt=""><b>${a}</b></button><div><p>${t}</p><small>${y}</small></div></li>`).join("");
+const ac = e => { const l = e.target.closest("#adimlar li"); if (l) for (const x of $("adimlar").children) { x.classList.toggle("on", x === l); x.firstChild.setAttribute("aria-expanded", x === l) } };
+$("adimlar").addEventListener("click", ac); $("adimlar").addEventListener("pointerover", e => { if (e.pointerType === "mouse" && innerWidth > 900) ac(e) });
 $("katlar").innerHTML = C.katlar.map(([a, b, c]) => `<li><b>${a}</b><i>${b}</i>${c}</li>`).join("");
 $("kimler").innerHTML = C.kimler.map(([a, b, c]) => `<li><b>${a}</b><i>${b}</i>${c}</li>`).join("");
 $("mobilyalar").innerHTML = C.mobilyalar.map(([a, g, t]) => `<figure><img src="gorseller/${g}" loading="lazy" alt="${a}"><figcaption><h3>${a}</h3><p>${t}</p></figcaption></figure>`).join("");
-$("menu").innerHTML = C.menu.map(([b, l]) => `<h3>${b}</h3><ul>${l.map(([a, t]) => `<li><b>${a}</b><span>${t}</span></li>`).join("")}</ul>`).join("");
-$("zaman").innerHTML = C.tarihce.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("");
+$("menu").innerHTML = C.menu.map(([b, l]) => `<div><h3>${b}</h3><ul>${l.map(([a, t]) => `<li><b>${a}</b><span>${t}</span></li>`).join("")}</ul></div>`).join("");
+$("zaman").innerHTML = C.tarihce.map(([a, b]) => `<li><b>${a}</b><p>${b}</p></li>`).join("");
 
 /* film */
 const V = $("video"); V.src = C.film.dosya; V.poster = C.film.kapak;
@@ -41,14 +25,8 @@ $("oynat").addEventListener("click", () => { $("oynat").hidden = true; V.control
 V.addEventListener("ended", () => { V.controls = false; $("oynat").hidden = false; V.load() });
 
 /* dönen dolap */
-const KAP = `<svg viewBox="0 0 130 90" aria-hidden="true"><defs><linearGradient id="bk" x1="0" x2="1"><stop stop-color="#7d3514"/><stop offset=".35" stop-color="#e99a63"/><stop offset=".6" stop-color="#b85a26"/><stop offset="1" stop-color="#6b2c10"/></linearGradient></defs>`;
-const SEKIL = [
-  KAP + `<path d="M12 78Q14 26 65 22Q116 26 118 78Z" fill="url(#bk)"/><circle cx="65" cy="15" r="8" fill="url(#bk)"/><rect x="4" y="77" width="122" height="7" rx="3.5" fill="#5d2610"/></svg>`,
-  KAP + `<path d="M8 46H122Q116 84 65 84Q14 84 8 46Z" fill="url(#bk)"/><ellipse cx="65" cy="46" rx="57" ry="9" fill="#f0c39c"/></svg>`,
-  KAP + `<path d="M12 60Q14 18 65 14Q116 18 118 60Z" fill="url(#bk)" transform="rotate(-24 118 60)"/><path d="M8 66H122Q114 88 65 88Q16 88 8 66Z" fill="url(#bk)"/></svg>`,
-  KAP + `<ellipse cx="65" cy="74" rx="62" ry="11" fill="#fffaf0"/><path d="M26 71Q30 38 65 36Q100 38 104 71Z" fill="url(#bk)"/><circle cx="65" cy="31" r="6" fill="url(#bk)"/></svg>`
-];
-$("tambur").innerHTML = C.cevir.map(([a, t], i) => `<div style="transform:rotateY(${i * 90}deg) translateZ(110px)"><h3>${a}</h3><p>${t}</p>${SEKIL[i]}</div>`).join("");
+const SEKIL = ["M10 80Q12 22 65 18Q118 22 120 80ZM65 2A9 9 0 1 0 65 20A9 9 0 1 0 65 2Z", "M6 34H124Q120 86 65 86Q10 86 6 34Z", "M10 52Q12 6 65 4Q118 6 120 52ZM6 62H124Q116 88 65 88Q14 88 6 62Z", "M2 78H128V86H2ZM22 72Q26 32 65 30Q104 32 108 72ZM65 14A8 8 0 1 0 65 30A8 8 0 1 0 65 14Z"].map(d => `<svg viewBox="0 0 130 90" aria-hidden="true"><path d="${d}"/></svg>`);
+$("tambur").innerHTML = C.cevir.map(([a, t], i) => `<div style="transform:rotateY(${i * 90}deg) translateZ(var(--r))"><h3>${a}</h3><p>${t}</p>${SEKIL[i]}</div>`).join("");
 let tur = 0;
 const cevir = () => { tur++; $("tambur").style.setProperty("--aci", tur * -90 + "deg"); yuz() };
 const yuz = () => [...$("tambur").children].forEach((d, i) => d.setAttribute("aria-hidden", i !== tur % 4));
@@ -70,7 +48,7 @@ function gez(k, i, odak) {
   $("plan").innerHTML = `<polygon class="dis" points="${DIS}"/>` +
     L.map((o, n) => o.alan.map(([x, y, w, h]) => `<rect class="oda${n === i ? " on" : ""}" data-n="${n}" x="${x}" y="${y}" width="${w}" height="${h}"/>`).join("")).join("") +
     `<polygon class="hat" points="${SEKIZ}"/><path class="hat" d="${DUVAR[k]}"/>` +
-    L.map((o, n) => `<g role="button" tabindex="0" data-n="${n}" aria-label="${n + 1}. ${o.ad}"><circle cx="${o.yer[0]}" cy="${o.yer[1]}" r="64"/><text x="${o.yer[0]}" y="${o.yer[1] + 26}">${n + 1}</text></g>`).join("");
+    L.map((o, n) => `<g role="button" tabindex="0" data-n="${n}" aria-label="${n + 1}. ${o.ad}" class="${n === i ? "on" : ""}"><circle cx="${o.yer[0]}" cy="${o.yer[1]}" r="64"/><text x="${o.yer[0]}" y="${o.yer[1] + 26}">${n + 1}</text></g>`).join("");
   $("duraklar").innerHTML = L.map((o, n) => `<li><button data-n="${n}" aria-current="${n === i}">${o.ad}</button></li>`).join("");
   $("durak").innerHTML = `<small>${d.konu}</small><h2>${d.ad}</h2><p>${d.yazi}</p><div class="ileri"><button data-y="-1" aria-label="Önceki durak">←</button><button data-y="1" aria-label="Sonraki durak">→</button></div>`;
   if (odak) $("plan").querySelector(`g[data-n="${i}"]`).focus();

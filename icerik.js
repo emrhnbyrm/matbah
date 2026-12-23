@@ -6,16 +6,6 @@ const ICERIK = {
 
   film: { dosya: "video/tanitim.mp4", kapak: "gorseller/servis.jpg", sure: "1 dakika, sessiz" },
 
-  /* giriş duvarındaki delikler: [görsel, ad, tek cümle, gidilecek bölüm, tam ekran görsel] */
-  delikler: [
-    ["delik-dolap.jpg", "Dolabın içi", "Semahanenin ortasında, içine girilen bir dolap.", "gezi", "dolap.jpg"],
-    ["delik-kiler.jpg", "Kiler", "Küpler, kavanozlar, baharat. Kapağı kaldır, kokla.", "gezi", "semahane-kiler.jpg"],
-    ["delik-sini.jpg", "Sini", "Bakır kapağın altında ne var?", "dokun", "sini.jpg"],
-    ["delik-defter.jpg", "Tarif defterleri", "El yazısıyla bir mutfağın hafızası. Çekmeceleri açabilirsin.", "gezi", "defter.jpg"],
-    ["delik-restoran.jpg", "Sofra", "Otuz altı kişilik restoran, sergiden bir kapı ötede.", "sofra", "restoran.jpg"],
-    ["delik-kitap.jpg", "Eski kitaplar", "Yüzyıllık yemek kitapları, yan yana.", "gezi", "kitaplar.jpg"]
-  ],
-
   /* bir tarifin yolculuğu: [ad, metin, yer, görsel] */
   adimlar: [
     ["Getir", "Annenden öğrendiğin tarifi anlat. Sesin ve hikâyen kayda geçer.", "Sözlü tarih holü", "anlatilan-mutfak.jpg"],
