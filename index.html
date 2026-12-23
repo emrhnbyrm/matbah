@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Matbah Kasımpaşa</title>
+<meta name="claude:search" content="Kasımpaşa Mevlevihanesi için tasarlanan mutfak ve sofra kültürü merkezinin sitesi. Girişte sıva bir duvardaki pirinç halkalı deliklerden iç mekâna bakılır, planla gezilir, dönen dolap çevrilir, menü okunur, örnek masa ayırtılır. Krem, kızıl ve siyah renkli öğrenci bitirme projesi.">
+<meta name="description" content="Kasımpaşa Mevlevihanesi'nde mutfak ve sofra kültürü merkezi. İç mimarlık bitirme projesi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d9c8ad">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d9c8ad'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%237c2d25' stroke='%23b8894a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<p class="kurgu">Öğrenci bitirme projesi. Merkez kurgudur.<span id="taslak"> Görseller ön sürüm.</span></p>
+<header><nav aria-label="Bölümler"><a class="ad" href="#bas">matbah</a><a href="#gezi">Gez</a><a href="#dokun">Dokun</a><a href="#sofra">Sofra</a><a href="#masa">Masa ayırt</a><a href="#yapi">Yapı</a></nav></header>
+
+<main>
+<section class="duvar" id="bas">
+  <div id="delikler"></div>
+  <div class="unvan"><h1>matbah</h1><p>Kasımpaşa Mevlevihanesi'nde<br>mutfak ve sofra kültürü</p></div>
+</section>
+
+<section class="soz">
+  <p>Mevlevihanede mutfağa <em>matbah</em> denirdi. Yeni gelen önce buraya alınır, pişmeyi yemekle birlikte öğrenirdi.</p>
+  <p class="alt">Bugün aynı kapıdan bir tarifle girilir.</p>
+</section>
+
+<section class="gezi" id="gezi" aria-label="Merkezi gez">
+  <div class="sahne" id="sahne"></div>
+  <div class="panel">
+    <div class="durak" id="durak" aria-live="polite"></div>
+    <div class="harita">
+      <div class="sekme" role="tablist" aria-label="Kat"><button role="tab" id="t-zemin" aria-controls="durak">Zemin kat</button><button role="tab" id="t-birinci" aria-controls="durak">Birinci kat</button></div>
+      <svg class="plan" id="plan" viewBox="10 4 1982 1104" role="group" aria-label="Kat planı, bir odaya dokun"></svg>
+    </div>
+  </div>
+  <div class="serit"><ol id="duraklar"></ol></div>
+</section>
+
+<section class="yol" id="yol">
+  <h2>Bir tarifin yolu</h2>
+  <ol id="adimlar"></ol>
+</section>
+
+<section class="film" id="film">
+  <video id="video" playsinline preload="none"></video>
+  <button id="oynat"><span></span>Filmi izle</button>
+</section>
+
+<section class="dokun" id="dokun">
+  <div class="cevir">
+    <div class="metin"><h2>Burada eşyaya dokunulur</h2><p>Çekersin, kaldırırsın, çevirirsin. Kızıl olan her parça sana aittir, dokunabilirsin.</p><button class="dugme" id="cevir">Dolabı çevir</button></div>
+    <div class="dolap"><div class="goz"><div class="tambur" id="tambur"></div></div></div>
+  </div>
+  <div class="parca" id="mobilyalar"></div>
+</section>
+
+<section class="sofra" id="sofra">
+  <figure><img src="gorseller/restoran.jpg" width="1600" height="900" loading="lazy" alt="Restoran: pişmiş toprak zemin, ahşap masalar, pencere önü"></figure>
+  <div class="kart"><h2>Sofra</h2><div id="menu"></div>
+  <p class="not">Örnek menü. Yemeklerin çoğu Mevlevi mutfağı üzerine makalelerde geçer: <a href="https://dergipark.org.tr/en/download/article-file/543738">birinci</a>, <a href="https://dergipark.org.tr/tr/download/article-file/1269420">ikinci</a>.</p></div>
+</section>
+
+<section class="masa" id="masa">
+  <form id="form">
+    <div class="bas"><h2>Masanı seç</h2><p>Otuz altı kişilik iki oda. Pencere önü, sedir ya da ortak sofra.</p><p class="ornek">Bu bir örnek sistemdir, gerçek rezervasyon oluşturmaz.</p></div>
+    <div><label for="gun">Gün</label><select id="gun"></select></div>
+    <div><label for="kisi">Kişi</label><select id="kisi"></select></div>
+    <fieldset><legend>Saat</legend><div class="saat" id="saat"></div></fieldset>
+    <svg class="masalar" id="masalar" viewBox="1784 18 194 628" role="group" aria-label="Restoran masa planı"></svg>
+    <div class="tam"><label for="isim">Ad</label><input id="isim" autocomplete="off" maxlength="40" required></div>
+    <output class="tam" id="durum" aria-live="polite"></output>
+    <div class="tam"><button class="dugme dolu" id="ayirt">Masayı ayırt</button></div>
+    <div class="tam" id="biletler" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="yapi" id="yapi">
+  <div class="ust"><h2>Aynı yerde, dört yüz yıldır</h2><ol id="zaman"></ol></div>
+  <img src="gorseller/cephe.webp" width="2200" height="534" loading="lazy" alt="Ön cephe çizimi: iki katlı ahşap yapı, kiremit çatı, taş bodrum">
+</section>
+
+<section class="proje" id="proje">
+  <h2>Projenin kendisi</h2>
+  <div class="kesit" tabindex="0" role="region" aria-label="1-1 kesiti, yana kaydırılabilir"><img src="gorseller/kesit.jpg" width="2200" height="764" loading="lazy" alt="1-1 kesiti: bodrumda mutfak ve salon, zeminde semahane ve sofra odaları, birinci katta balkon, arşiv, kütüphane"></div>
+  <ul class="katlar" id="katlar"></ul>
+  <h3>Kim, ne için gelir?</h3>
+  <ul class="kimler" id="kimler"></ul>
+</section>
+</main>
+
+<footer>
+  <p class="ad">matbah</p>
+  <p><b>Emirhan Bayram</b><br>İstanbul Sabahattin Zaim Üniversitesi<br>İç Mimarlık ve Çevre Tasarımı<br>Bitirme projesi, 2026–2027 güz</p>
+  <p>Yeniden işlevlendirme önerisi, 5080 m². Eklenen her parça sökülebilir.<br><br>Bu site bir öğrenci projesinin sunumudur. Merkez, restoran ve rezervasyon kurgudur; Kasımpaşa Mevlevihanesi'nin resmî sitesi değildir.</p>
+</footer>
+
+<dialog id="bakis" aria-labelledby="b-ad"><img id="b-img" alt=""><div><h2 id="b-ad"></h2><p id="b-yazi"></p><a class="dugme" id="b-git">İçeri gir</a><button class="dugme" id="b-kapat">Kapat</button></div></dialog>
+<script src="icerik.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>
