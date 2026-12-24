@@ -22,13 +22,13 @@ header{position:sticky;top:0;z-index:5;background:var(--kizil);color:var(--beyaz
 nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,38px);padding:0 var(--kenar);overflow-x:auto;scrollbar-width:none;min-height:60px;font-weight:500}
 nav a{flex:none;text-decoration:none;padding:12px 0}
 nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-nav .ad{margin-right:auto;font-weight:700;font-size:26px;letter-spacing:-.05em}
+nav .ad{margin-right:auto;width:112px}
 nav .cta{background:var(--beyaz);color:var(--kizil);border-radius:99px;padding:8px 20px}
 nav .cta:hover{background:var(--siyah);color:var(--beyaz);text-decoration:none}
 
 /* açılış */
 .acilis{position:relative;background:var(--kizil);color:var(--beyaz);height:calc(100svh - 90px);min-height:480px;max-height:62vw;overflow:clip;display:flex;flex-direction:column;justify-content:flex-end}
-h1{position:absolute;left:50%;bottom:calc(24.27vw - 3.2vw);font-size:32.5vw;line-height:.74;font-weight:700;letter-spacing:-.065em;transform:translate(-51.5%,var(--in,0));white-space:nowrap}
+h1{position:absolute;left:3vw;right:3vw;bottom:24vw;transform:translateY(var(--in,0))}h1 svg,nav .ad svg{display:block;width:100%;height:auto;fill:currentColor}h1 .iki{display:none}
 .acilis img{position:relative;width:100%}
 .soz{background:var(--siyah);color:var(--beyaz);padding:clamp(40px,6vw,100px) var(--kenar) clamp(70px,10vw,170px);display:grid;grid-template-columns:1.7fr 1fr;gap:34px 8vw;align-items:end}
 .soz p:first-child{font-size:clamp(36px,5.6vw,92px);font-weight:600;line-height:.96;letter-spacing:-.045em;text-wrap:balance}
@@ -145,7 +145,8 @@ output{display:block;font-size:20px}
 .bilet p{grid-column:1/-1}
 
 /* yapı */
-.yapi{background:var(--sari);padding:clamp(70px,9vw,150px) 0}
+.yapi{background:var(--sari);padding:clamp(70px,9vw,150px) 0 0;overflow:clip}
+.yapi .cephe{width:100%;margin-top:clamp(30px,4vw,70px)}
 .yapi h2{padding:0 var(--kenar)}
 .yapi ol{display:flex;gap:clamp(30px,4vw,70px);overflow-x:auto;padding:clamp(40px,6vw,100px) var(--kenar) 20px;scrollbar-color:var(--siyah) #0000}
 .yapi li{flex:0 0 auto;width:max-content;max-width:none;font-size:20px;line-height:1.3}
@@ -157,12 +158,12 @@ output{display:block;font-size:20px}
 .proje li{font-size:17px}.proje h3{font-weight:600;font-size:clamp(34px,4vw,60px);letter-spacing:-.04em;margin:90px 0 34px;line-height:1}
 
 footer{background:var(--kizil);color:var(--beyaz);padding:clamp(40px,5vw,80px) var(--kenar) 0;display:grid;grid-template-columns:1fr 1fr;gap:30px 60px;overflow:clip}
-footer .ad{grid-column:1/-1;order:9;font-size:32.5vw;font-weight:700;letter-spacing:-.065em;line-height:.74;margin:3vw calc(var(--kenar)*-1) -2.4vw;text-align:center;text-indent:-.05em;white-space:nowrap}
+footer .ad{grid-column:1/-1;order:9;width:100%;height:auto;margin:clamp(30px,5vw,90px) 0 clamp(30px,4vw,64px)}
 
 @media(max-width:900px){
  .soz,.cevir,footer{grid-template-columns:minmax(0,1fr)}
  .acilis{height:auto;min-height:0;max-height:none;padding-top:8vw}
- .acilis img{width:172vw;max-width:none}h1{position:relative;left:auto;bottom:auto;font-size:62vw;line-height:.77;text-align:center;transform:translateY(var(--in,0));margin:0 -5vw -5vw -8vw}h1 span{display:block}
+ .acilis img,.yapi .cephe{width:172vw;max-width:none}h1{position:relative;left:auto;right:auto;bottom:auto;margin:0 var(--kenar) -4vw}h1 svg{display:none}h1 .iki{display:block}
  .panel{position:static;display:block}.durak{width:100%;padding-right:var(--kenar)}
  .sahne{height:74vw;min-height:290px}.harita{width:100%;padding-inline:var(--kenar)}
  .yol ol{flex-direction:column;height:auto}.yol li,.yol li.on{flex:none}
